@@ -1,70 +1,112 @@
-# Getting Started with Create React App
+# StyleBuddy
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**StyleBuddy** — это AI-маркетплейс одежды, который помогает пользователям подбирать
+готовые образы с помощью персонального AI-стилиста, а не выбирать отдельные товары
+из перегруженных каталогов.
 
-## Available Scripts
+Проект разработан в учебном формате и ориентирован на рынок Кыргызстана и
+Центральной Азии.
 
-In the project directory, you can run:
 
-### `npm start`
+## 📌 Цель проекта
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Создание цифровой платформы, упрощающей процесс выбора одежды в онлайн-среде
+за счёт персонализированных рекомендаций и подбора готовых образов.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
 
-### `npm test`
+## ❗ Проблема
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Современные маркетплейсы:
+- перегружены ассортиментом;
+- не учитывают индивидуальный стиль пользователя;
+- не помогают с подбором целостных образов.
 
-### `npm run build`
+В результате пользователи тратят много времени и часто остаются недовольны
+покупками.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 💡 Решение
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+StyleBuddy предлагает:
+- AI-стилиста вместо стандартных рекомендаций;
+- подбор **готовых образов** (одежда + обувь + аксессуары);
+- персонализацию с учётом стиля, цели и бюджета пользователя;
+- снижение стресса и экономию времени при выборе одежды.
 
-### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 👥 Целевая аудитория
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Молодёжь 18–30 лет (студенты, молодые специалисты);
+- Занятые взрослые 25–45 лет;
+- Новые и ценочувствительные пользователи e-commerce.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🌍 Рынок и актуальность
 
-## Learn More
+- Около 78% населения Кыргызстана пользуются интернетом;
+- Объём рынка e-commerce ≈ 360 млн USD и продолжает расти;
+- Пользователи уже привыкли к маркетплейсам;
+- Ниша персонализированных fashion-сервисов остаётся свободной.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## ⚙️ Функциональные возможности
 
-### Code Splitting
+### Пользователь:
+- регистрация и авторизация;
+- создание профиля (стиль, бюджет, цель);
+- получение персональных рекомендаций;
+- просмотр готовых образов и товаров;
+- добавление товаров в корзину;
+- обратная связь по рекомендациям.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### AI-стилист:
+- анализ параметров пользователя;
+- подбор образов по стилю и цели;
+- базовая персонализация рекомендаций;
+- адаптация на основе истории взаимодействий.
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🧩 Архитектура системы
 
-### Making a Progressive Web App
+- **Frontend** — веб / мобильный интерфейс;
+- **Backend** — сервер логики и обработки запросов;
+- **AI-модуль** — рекомендательная система (rule-based + ML);
+- **Database** — пользователи, товары, образы, история действий.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+## 🔄 Алгоритм работы
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+1. Пользователь заполняет профиль.
+2. Frontend отправляет данные на Backend.
+3. Backend передаёт данные в AI-модуль.
+4. AI формирует персональные образы.
+5. Результаты отображаются пользователю.
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🚀 MVP
 
-### `npm run build` fails to minify
+Минимально жизнеспособный продукт включает:
+- профиль пользователя;
+- базовый AI-стилист;
+- подбор готовых образов;
+- просмотр товаров.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## 📈 План развития
+
+- учёт погоды и сезона;
+- расширенная персонализация;
+- виртуальная примерка;
+- партнёрства с брендами.
+
+
+## 📄 Формат проекта
+
+Учебный проект с потенциалом практической реализации.
+ТЗ и архитектура описаны на концептуальном уровне.
+
+
+## ✨ Ожидаемый результат
+
+Разработан концептуально и технически обоснованный AI-маркетплейс,
+демонстрирующий применение технологий e-commerce и искусственного интеллекта.
