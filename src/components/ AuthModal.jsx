@@ -43,88 +43,63 @@ const AuthModal = ({ isOpen, onClose }) => {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    const validationErrors = validateForm();
-    
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+  e.preventDefault();
+  const validationErrors = validateForm();
+
+  if (Object.keys(validationErrors).length > 0) {
+    setErrors(validationErrors);
+    return;
+  }
+
+  setLoading(true);
+  setErrors({});
+
+  try {
+    const url = isLogin
+      ? 'http://localhost:5000/api/login'
+      : 'http://localhost:5000/api/register';
+
+    const response = await fetch(url, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    email: formData.email,
+    password: formData.password,
+    name: formData.name
+  })
+});
+
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      setErrors({ general: data.message || 'Ошибка авторизации' });
+      setLoading(false);
       return;
     }
-    
-    setLoading(true);
-    setErrors({});
-    
-    try {
-      // В реальном приложении здесь был бы запрос к API
-      // Для демо используем localStorage
-      
-      if (isLogin) {
-        // Логин
-        const users = JSON.parse(localStorage.getItem('users') || '[]');
-        const user = users.find(u => 
-          u.email === formData.email && u.password === formData.password
-        );
-        
-        if (user) {
-          // Сохраняем данные пользователя
-          const userData = {
-            id: user.id,
-            email: user.email,
-            name: user.name,
-            phone: user.phone
-          };
-          localStorage.setItem('currentUser', JSON.stringify(userData));
-          localStorage.setItem('isAuthenticated', 'true');
-          
-          // Вызываем событие для обновления UI
-          window.dispatchEvent(new Event('authChange'));
-          
-          alert(`Добро пожаловать, ${user.name}!`);
-          onClose();
-        } else {
-          setErrors({ general: 'Неверный email или пароль' });
-        }
-      } else {
-        // Регистрация
-        const users = JSON.parse(localStorage.getItem('users') || '[]');
-        
-        // Проверяем, нет ли пользователя с таким email
-        if (users.some(u => u.email === formData.email)) {
-          setErrors({ email: 'Пользователь с таким email уже существует' });
-          setLoading(false);
-          return;
-        }
-        
-        const newUser = {
-          id: Date.now().toString(),
-          ...formData,
-          createdAt: new Date().toISOString()
-        };
-        
-        users.push(newUser);
-        localStorage.setItem('users', JSON.stringify(users));
-        
-        // Автоматически входим после регистрации
-        const userData = {
-          id: newUser.id,
-          email: newUser.email,
-          name: newUser.name,
-          phone: newUser.phone
-        };
-        localStorage.setItem('currentUser', JSON.stringify(userData));
-        localStorage.setItem('isAuthenticated', 'true');
-        
-        window.dispatchEvent(new Event('authChange'));
-        
-        alert(`Регистрация успешна! Добро пожаловать, ${newUser.name}!`);
-        onClose();
-      }
-    } catch (error) {
-      setErrors({ general: 'Произошла ошибка. Попробуйте снова.' });
-    } finally {
-      setLoading(false);
-    }
-  };
+
+    if (data.token) {
+  localStorage.setItem('token', data.token);
+  window.dispatchEvent(new Event('authChange'));
+  onClose();
+}
+
+    alert(
+  isLogin
+    ? `Добро пожаловать, ${data.user?.name || 'пользователь'}!`
+    : 'Регистрация успешна!'
+);
+
+    onClose();
+  } catch (error) {
+    setErrors({ general: 'Ошибка соединения с сервером' });
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;

@@ -16,26 +16,55 @@ const Header = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
 
-  useEffect(() => {
-    // Проверяем статус аутентификации при загрузке
-    checkAuthStatus();
-    
-    // Слушаем событие изменения статуса аутентификации
-    window.addEventListener('authChange', checkAuthStatus);
-    
-    return () => {
-      window.removeEventListener('authChange', checkAuthStatus);
-    };
-  }, []);
-
-  const checkAuthStatus = () => {
-    const authStatus = localStorage.getItem('isAuthenticated');
-    const userData = JSON.parse(localStorage.getItem('currentUser') || 'null');
-    
-    setIsAuthenticated(authStatus === 'true');
-    setUser(userData);
+useEffect(() => {
+  const handleAuth = async () => {
+    await checkAuthStatus();
+    setIsAuthModalOpen(false);  
+    setIsProfileOpen(true);      
   };
 
+  handleAuth();
+  window.addEventListener('authChange', handleAuth);
+
+  return () => {
+    window.removeEventListener('authChange', handleAuth);
+  };
+}, []);
+
+const checkAuthStatus = async () => {
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    setIsAuthenticated(false);
+    setUser(null);
+    return;
+  }
+
+  try {
+    const res = await fetch('http://localhost:5000/api/me', {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    if (!res.ok) {
+      // НЕ КРАШИМ ПРИЛОЖЕНИЕ
+      localStorage.removeItem('token');
+      setUser(null);
+      return;
+    }
+    const data = await res.json();
+
+    setIsAuthenticated(true);
+    setUser(data.user); // 🔥 ВАЖНО
+
+  } catch (err) {
+    console.error('Auth error:', err);
+    setIsAuthenticated(false);
+    setUser(null);
+    localStorage.removeItem('token');
+  }
+};
   const handleUserClick = () => {
     if (isAuthenticated) {
       setIsProfileOpen(true);
@@ -85,7 +114,8 @@ const Header = () => {
                 <UserIcon className="h-6 w-6 text-gray-700"/>
                 {isAuthenticated && user && (
                   <span className="hidden md:inline text-sm font-medium">
-                    Привет, {user.name.split(' ')[0]}
+                  Привет, {user?.name?.split(' ')?.[0] || 'пользователь'}
+
                   </span>
                 )}
               </button>
